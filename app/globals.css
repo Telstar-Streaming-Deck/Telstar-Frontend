@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-stick: var(--font-stick);
+  --font-inter: var(--font-inter);
+
+  --color-page-bg: var(--page-bg);
+  --color-modal-bg: var(--modal-bg);
+  --color-input-bg: var(--input-bg);
+
+  --color-btn-bg-empty: var(--btn-bg-empty);
+  --color-btn-bg-fill: var(--btn-bg-fill);
+  --color-oauth-btn-bg: var(--oauth-btn-bg);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input-border: var(--input-border);
+}
+
+:root {
+  color-scheme: dark;
+
+  --page-bg: #080013;
+  --modal-bg: #0F0022;
+  --input-bg: #1b1027;
+
+  --btn-bg-empty: #250F3F;
+  --btn-bg-fill: #7938C8;
+  --oauth-btn-bg:#1A122E;
+
+  --text-primary:#FFEEEE;
+  --text-secondary: #A4A5AF;
+
+  --accent: #C8A3FF;
+
+  --border: #572A9982;
+  --input-border: #4E4A67;
+}
+
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,body{
+    min-height: 100%;
+}
