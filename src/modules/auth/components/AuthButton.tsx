@@ -1,56 +1,32 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes } from "react";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  children: ReactNode;
+interface AuthButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   isValid?: boolean;
   isLoading?: boolean;
-  fullWidth?: boolean;
-};
+}
 
-export default function Button({
+export default function AuthButton({
   children,
-  isValid = false,
+  isValid = true,
   isLoading = false,
-  fullWidth = false,
-  disabled,
   className = "",
-  type = "button",
   ...props
-}: ButtonProps) {
-  const isDisabled = disabled || !isValid || isLoading;
-
+}: AuthButtonProps) {
   return (
     <button
-      type={type}
-      disabled={isDisabled}
-      aria-busy={isLoading}
+      disabled={isLoading}
       className={`
-        flex items-center justify-center gap-2
-        rounded-xl px-5 py-3
-        font-inter text-sm font-semibold
-        transition-all duration-200 ease-out
-        active:translate-y-[2px]
-        active:scale-[0.98]
-        disabled:cursor-not-allowed
-        disabled:active:translate-y-0
-        disabled:active:scale-100
-        ${
-          isValid && !isLoading
-            ? "bg-btn-bg-fill text-text-primary"
-            : "bg-btn-bg-empty text-text-secondary"
-        }
-        ${fullWidth ? "w-full" : ""}
+        h-11 w-full rounded-xl text-base font-medium text-text-primary
+        transition-all duration-150 ease-out
+        enabled:active:scale-[0.96] enabled:active:brightness-90
+        motion-reduce:transition-none motion-reduce:enabled:active:scale-100
+        disabled:cursor-not-allowed disabled:opacity-70
+        ${isValid ? "bg-btn-bg-fill" : "bg-btn-bg-empty"}
         ${className}
       `}
       {...props}
     >
-      {isLoading ? (
-        <>
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-        </>
-      ) : (
-        children
-      )}
+      {isLoading ? "" : children}
     </button>
   );
 }

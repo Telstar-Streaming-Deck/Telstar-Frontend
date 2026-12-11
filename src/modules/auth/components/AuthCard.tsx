@@ -7,10 +7,13 @@ type AuthCardProps = {
 
 export default function AuthCard({ children, className = "" }: AuthCardProps) {
   return (
-    <section
-      className={`w-full max-w-md rounded-2xl border border-border bg-card-bg p-5 shadow-2xl sm:p-7 md:p-8 ${className}`}
+    <div
+      className={`
+        relative z-10 w-full max-w-[680px] rounded-2xl border border-border bg-card-bg px-6 py-10 sm:px-[52px] sm:py-[52px]
+        ${className}
+      `}
     >
       {children}
-    </section>
+    </div>
   );
 }

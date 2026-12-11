@@ -6,23 +6,14 @@ type OAuthProvider = "google" | "kick" | "twitch";
 
 type OAuthButtonProps = {
   provider: OAuthProvider;
-  onClick?: () => void;
+  onClick?: () => void | Promise<void>;
   disabled?: boolean;
 };
 
 const providerDetails = {
-  google: {
-    label: "Continue with Google",
-    icon: "/assets/auth/google.svg",
-  },
-  kick: {
-    label: "Continue with Kick",
-    icon: "/assets/auth/kick.svg",
-  },
-  twitch: {
-    label: "Continue with Twitch",
-    icon: "/assets/auth/twitch.svg",
-  },
+  google: { label: "Continue with Google", icon: "/assets/auth/google.svg" },
+  kick: { label: "Continue with Kick", icon: "/assets/auth/kick.svg" },
+  twitch: { label: "Continue with Twitch", icon: "/assets/auth/twitch.svg" },
 };
 
 export default function OAuthButton({
@@ -38,11 +29,10 @@ export default function OAuthButton({
       onClick={onClick}
       disabled={disabled}
       className="
-        flex w-full items-center justify-center gap-2
-        rounded-md border border-transparent
-        bg-oauth-btn-bg px-4 py-3
-        font-inter text-xs font-medium text-text-primary
-        transition-all
+        flex h-11 w-full items-center justify-center gap-2.5
+        rounded-lg border border-transparent
+        bg-oauth-btn-bg px-4 cursor-pointer
+        text-sm font-medium text-text-primary
         active:scale-[0.98]
         disabled:cursor-not-allowed disabled:opacity-50
       "
@@ -52,9 +42,8 @@ export default function OAuthButton({
         alt="oauth"
         width={15}
         height={15}
-        className="h-[15px] w-[15px] object-contain"
+        className="h-[16px] w-[16px] object-contain"
       />
-
       {details.label}
     </button>
   );

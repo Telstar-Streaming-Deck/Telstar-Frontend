@@ -25,8 +25,8 @@
   color-scheme: dark;
 
   --page-bg: #080013;
-  --card-bg: #0f0022;
-  --input-bg: #1b1027;
+  --card-bg: #0F0022BD;
+  --input-bg: #9898980F;
 
   --btn-bg-empty: #250f3f;
   --btn-bg-fill: #7938c8;
@@ -42,13 +42,31 @@
   --input-border: #4e4a67;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 html,
 body {
   min-height: 100%;
+  overscroll-behavior: none;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
 }

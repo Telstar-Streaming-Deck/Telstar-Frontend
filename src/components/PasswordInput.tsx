@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { ComponentProps } from "react";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
-
 import Input from "./Input";
 
 type PasswordInputProps = Omit<
