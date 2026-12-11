@@ -71,10 +71,10 @@ jobs:
 
           cd /home/ubuntu/telstar-app
 
-          if pm2 describe telstar-frontend >/dev/null 2>&1; then
-            PORT=3000 HOSTNAME=127.0.0.1 pm2 restart telstar-frontend --update-env
+          if pm2 describe telstar >/dev/null 2>&1; then
+            PORT=3000 HOSTNAME=127.0.0.1 pm2 restart telstar --update-env
           else
-            PORT=3000 HOSTNAME=127.0.0.1 pm2 start server.js --name telstar-frontend --cwd /home/ubuntu/telstar-app
+            PORT=3000 HOSTNAME=127.0.0.1 pm2 start server.js --name telstar --cwd /home/ubuntu/telstar-app
           fi
 
           pm2 save
