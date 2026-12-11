@@ -1,0 +1,34 @@
+"use client";
+
+import { useState } from "react";
+import type { ComponentProps } from "react";
+import { LuEye, LuEyeClosed } from "react-icons/lu";
+
+import Input from "./Input";
+
+type PasswordInputProps = Omit<
+  ComponentProps<typeof Input>,
+  "type" | "rightElement"
+>;
+
+export default function PasswordInput(props: PasswordInputProps) {
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <Input
+      {...props}
+      type={showPassword ? "text" : "password"}
+      autoComplete={props.autoComplete ?? "current-password"}
+      rightElement={
+        <button
+          type="button"
+          onClick={() => setShowPassword((prev) => !prev)}
+          className="flex items-center justify-center text-text-primary"
+          aria-label={showPassword ? "Hide password" : "Show password"}
+        >
+          {showPassword ? <LuEye size={19} /> : <LuEyeClosed size={19} />}
+        </button>
+      }
+    />
+  );
+}

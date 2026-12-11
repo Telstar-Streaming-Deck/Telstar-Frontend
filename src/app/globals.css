@@ -5,7 +5,7 @@
   --font-inter: var(--font-inter);
 
   --color-page-bg: var(--page-bg);
-  --color-modal-bg: var(--modal-bg);
+  --color-card-bg: var(--card-bg);
   --color-input-bg: var(--input-bg);
 
   --color-btn-bg-empty: var(--btn-bg-empty);
@@ -16,6 +16,7 @@
   --color-text-secondary: var(--text-secondary);
 
   --color-accent: var(--accent);
+  --color-error: var(--error);
   --color-border: var(--border);
   --color-input-border: var(--input-border);
 }
@@ -24,29 +25,30 @@
   color-scheme: dark;
 
   --page-bg: #080013;
-  --modal-bg: #0F0022;
+  --card-bg: #0f0022;
   --input-bg: #1b1027;
 
-  --btn-bg-empty: #250F3F;
-  --btn-bg-fill: #7938C8;
-  --oauth-btn-bg:#1A122E;
+  --btn-bg-empty: #250f3f;
+  --btn-bg-fill: #7938c8;
+  --oauth-btn-bg: #1a122e;
 
-  --text-primary:#FFEEEE;
-  --text-secondary: #A4A5AF;
+  --text-primary: #ffeeee;
+  --text-secondary: #a4a5af;
 
-  --accent: #C8A3FF;
+  --accent: #c8a3ff;
+  --error: #ff5a4e;
 
-  --border: #572A9982;
-  --input-border: #4E4A67;
+  --border: #572a9982;
+  --input-border: #4e4a67;
 }
 
-
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html,body{
-    min-height: 100%;
+html,
+body {
+  min-height: 100%;
 }
