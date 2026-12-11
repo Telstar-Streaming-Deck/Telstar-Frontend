@@ -46,20 +46,19 @@ export default function Input({
           disabled={disabled}
           aria-invalid={hasError}
           className={`
-            ${fullWidth ? "w-full" : "w-auto"}
-            ${sizes[size]}
-            rounded-xl border bg-input-bg
-            text-text-primary placeholder:text-text-secondary
-            outline-none
-            disabled:cursor-not-allowed disabled:opacity-50
-            ${
-              hasError
-                ? "border-error focus:border-error"
-                : "border-input-border"
-            }
-            ${rightElement ? "pr-11" : ""}
-            ${className}
-          `}
+          ${fullWidth ? "w-full" : "w-auto"}
+          min-w-0 box-border
+          ${sizes[size]}
+          rounded-xl border bg-input-bg
+          text-text-primary placeholder:text-text-secondary
+          outline-none
+          disabled:cursor-not-allowed disabled:opacity-50
+          ${
+            hasError ? "border-error focus:border-error" : "border-input-border"
+          }
+          ${rightElement ? "pr-11" : ""}
+          ${className}
+        `}
           {...props}
         />
 
