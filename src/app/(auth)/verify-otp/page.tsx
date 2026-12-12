@@ -65,11 +65,6 @@ export default function VerifyOtpPage() {
             <p className="text-[11px] leading-relaxed text-text-secondary">
               Please enter the 6-digit code sent to your email
             </p>
-            {email && (
-              <p className="mt-1 max-w-full break-all text-xs font-medium text-accent">
-                {email}
-              </p>
-            )}
           </div>
           <OtpInput value={otp} onChange={setOtp} autoFocus />
           <ResendOtp secondsLeft={secondsLeft} onResend={handleResend} />

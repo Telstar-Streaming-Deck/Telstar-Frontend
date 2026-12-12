@@ -25,7 +25,7 @@ export default function PasswordInput(props: PasswordInputProps) {
           className="flex items-center justify-center text-text-primary"
           aria-label={showPassword ? "Hide password" : "Show password"}
         >
-          {showPassword ? <LuEye size={19} /> : <LuEyeClosed size={19} />}
+          {showPassword ? <LuEye size={15} /> : <LuEyeClosed size={15} />}
         </button>
       }
     />
