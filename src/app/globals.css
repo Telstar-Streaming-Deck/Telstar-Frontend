@@ -17,6 +17,7 @@
 
   --color-accent: var(--accent);
   --color-error: var(--error);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input-border: var(--input-border);
 }
@@ -25,8 +26,8 @@
   color-scheme: dark;
 
   --page-bg: #080013;
-  --card-bg: #0F0022BD;
-  --input-bg: #9898980F;
+  --card-bg: #0f0022bd;
+  --input-bg: #9898980f;
 
   --btn-bg-empty: #250f3f;
   --btn-bg-fill: #7938c8;
@@ -37,6 +38,7 @@
 
   --accent: #c8a3ff;
   --error: #ff5a4e;
+  --success: #50b470;
 
   --border: #572a9982;
   --input-border: #4e4a67;

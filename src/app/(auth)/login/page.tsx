@@ -8,42 +8,54 @@ import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
 import AuthButton from "@/modules/auth/components/AuthButton";
 import OAuthButton from "@/modules/auth/components/OAuthButton";
+import {
+  MAX_LENGTH,
+  isValidIdentifier,
+  isValidPassword,
+  sanitizeIdentifier,
+  sanitizePassword,
+} from "@/modules/auth/utils/validation";
 import Input from "@/components/Input";
 import PasswordInput from "@/components/PasswordInput";
 
 const SHAKE = "shake";
 const SHAKE_MS = 450;
 
-export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
-  const [shakePassword, setShakePassword] = useState(false);
-  const [shakeEmail, setShakeEmail] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+const LOGIN_ERROR = "Invalid username or password";
 
-  const isValid = email.trim().length > 0 && password.trim().length > 0;
+export default function LoginPage() {
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [shake, setShake] = useState(false);
+
+  const isValid = isValidIdentifier(identifier) && isValidPassword(password);
+
+  const triggerShake = () => {
+    setShake(true);
+    setTimeout(() => setShake(false), SHAKE_MS);
+  };
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isLoading) return;
     if (!isValid) {
-      if (!email.trim()) {
-        setShakeEmail(true);
-        setTimeout(() => setShakeEmail(false), SHAKE_MS);
-      }
-      if (!password.trim()) {
-        setShakePassword(true);
-        setTimeout(() => setShakePassword(false), SHAKE_MS);
-      }
+      setFormError(LOGIN_ERROR);
+      triggerShake();
       return;
     }
 
+    setFormError("");
     setIsLoading(true);
     try {
-      console.log({ email, password, rememberMe });
+      // login API
+      console.log({ identifier, password, rememberMe });
     } catch (error) {
       console.error("Login failed:", error);
+      setFormError(LOGIN_ERROR);
+      triggerShake();
     } finally {
       setIsLoading(false);
     }
@@ -54,23 +66,38 @@ export default function LoginPage() {
       <AuthHeading>Welcome to Telstar</AuthHeading>
 
       <AuthCard>
-        <form onSubmit={handleSubmit} className="flex w-full flex-col gap-6">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="flex w-full flex-col gap-6"
+        >
           <Input
             label="Email / Username"
             type="text"
             placeholder="Enter your email"
             autoComplete="username"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={shakeEmail ? SHAKE : ""}
+            maxLength={MAX_LENGTH.identifier}
+            value={identifier}
+            onChange={(e) => {
+              setIdentifier(sanitizeIdentifier(e.target.value));
+              setFormError("");
+            }}
+            invalid={!!formError}
+            className={shake ? SHAKE : ""}
           />
 
           <PasswordInput
             label="Password"
             placeholder="Enter your password"
+            autoComplete="current-password"
+            maxLength={MAX_LENGTH.password}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={shakePassword ? SHAKE : ""}
+            onChange={(e) => {
+              setPassword(sanitizePassword(e.target.value));
+              setFormError("");
+            }}
+            invalid={!!formError}
+            className={shake ? SHAKE : ""}
           />
 
           <div className="flex items-center justify-between gap-3">
@@ -83,23 +110,24 @@ export default function LoginPage() {
               />
               Remember me
             </label>
-
             <Link
               href="/forgot-password"
-              className="text-sm text-text-primary underline underline-offset-2"
+              className="text-sm text-text-primary underline underline-offset-2 hover:text-accent"
             >
               Forgot Password ?
             </Link>
           </div>
-
+          {formError && (
+            <p role="alert" className="-mt-2 text-center text-sm text-error">
+              {formError}
+            </p>
+          )}
           <AuthButton type="submit" isValid={isValid} isLoading={isLoading}>
             Login
           </AuthButton>
         </form>
-
         <p className="my-5 text-center text-sm text-text-secondary">or</p>
-
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <OAuthButton
             provider="google"
             onClick={() => console.log("google")}
@@ -110,8 +138,7 @@ export default function LoginPage() {
             onClick={() => console.log("twitch")}
           />
         </div>
-
-        <p className="mt-6 text-center text-sm text-text-secondary">
+        <p className="mt-6 text-center text-[13px] text-text-secondary">
           Didn&apos;t have an account?{" "}
           <Link
             href="/register"
