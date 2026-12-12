@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { Stick,Inter} from "next/font/google";
+import { Stick, Inter } from "next/font/google";
+import ReduxProvider from "@/redux/Provider";
 
 const stick = Stick({
   weight: "400",
@@ -16,7 +17,6 @@ const inter = Inter({
   display: "swap",
 });
 
-
 export const metadata: Metadata = {
   title: "Telstar",
   description: "Real-Time Stream Control and Overlay Management System",
@@ -26,12 +26,12 @@ type RootLayoutProps = {
   children: ReactNode;
 };
 
-export default function RootLayout({
-  children,
-}: RootLayoutProps) {
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={`${stick.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ReduxProvider>{children}</ReduxProvider>
+      </body>
     </html>
   );
 }
