@@ -14,13 +14,13 @@ export default function AuthButton({
 }: AuthButtonProps) {
   return (
     <button
-      disabled={isLoading}
+      disabled={isLoading || props.disabled}
       className={`
         h-11 w-full rounded-xl text-base font-medium text-text-primary
         transition-all duration-150 ease-out
         enabled:active:scale-[0.96] enabled:active:brightness-90
         motion-reduce:transition-none motion-reduce:enabled:active:scale-100
-        disabled:cursor-not-allowed disabled:opacity-70
+        disabled:cursor-not-allowed
         ${isValid ? "bg-btn-bg-fill" : "bg-btn-bg-empty"}
         ${className}
       `}
