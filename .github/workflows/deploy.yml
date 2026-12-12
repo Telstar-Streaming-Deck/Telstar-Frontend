@@ -1,4 +1,3 @@
-
 name: Deploy Telstar Frontend
 
 on:
@@ -28,6 +27,7 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
 
       - name: Prepare standalone deployment
         run: |
