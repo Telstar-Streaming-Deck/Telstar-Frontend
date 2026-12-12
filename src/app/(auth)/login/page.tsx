@@ -3,6 +3,11 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@/redux/hooks";
+
+import { setAccessToken } from "@/modules/auth/redux/authslice";
+import { loginUser } from "@/modules/auth/api/auth.api";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
@@ -24,6 +29,8 @@ const SHAKE_MS = 450;
 const LOGIN_ERROR = "Invalid username or password";
 
 export default function LoginPage() {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
@@ -46,15 +53,20 @@ export default function LoginPage() {
       triggerShake();
       return;
     }
-
     setFormError("");
     setIsLoading(true);
     try {
-      // login API
-      console.log({ identifier, password, rememberMe });
+      const result = await loginUser({
+        identifier,
+        password,
+      });
+      dispatch(setAccessToken(result.access));
+      router.push("/");
     } catch (error) {
       console.error("Login failed:", error);
-      setFormError(LOGIN_ERROR);
+      setFormError(
+        error instanceof Error ? error.message : "Invalid username or password",
+      );
       triggerShake();
     } finally {
       setIsLoading(false);
