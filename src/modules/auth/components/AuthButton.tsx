@@ -26,7 +26,11 @@ export default function AuthButton({
       `}
       {...props}
     >
-      {isLoading ? "" : children}
+      {isLoading ? (
+        <span className="mx-auto block h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+      ) : (
+        children
+      )}
     </button>
   );
 }

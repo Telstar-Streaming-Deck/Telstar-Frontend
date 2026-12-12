@@ -3,6 +3,9 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { registerUser, clearAuthError } from "@/modules/auth/redux/authslice";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
@@ -30,10 +33,14 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const [touched, setTouched] = useState<Fields>(NONE);
   const [shake, setShake] = useState<Fields>(NONE);
   const [passwordFocused, setPasswordFocused] = useState(false);
+
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const isLoading = useAppSelector((state) => state.auth.isLoading);
+  const apiError = useAppSelector((state) => state.auth.error);
 
   const emailValid = isValidEmail(email);
   const passwordValid = isPasswordStrong(password);
@@ -70,15 +77,16 @@ export default function RegisterPage() {
       setTimeout(() => setShake(NONE), SHAKE_MS);
       return;
     }
-
-    setIsLoading(true);
     try {
-      //register API
-      console.log({ email, password });
+      await dispatch(
+        registerUser({
+          email,
+          password,
+        }),
+      ).unwrap();
+      router.push("/verify-otp");
     } catch (error) {
       console.error("Sign up failed:", error);
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -99,7 +107,10 @@ export default function RegisterPage() {
             placeholder="Enter Email"
             maxLength={MAX_LENGTH.email}
             value={email}
-            onChange={(e) => setEmail(sanitizeIdentifier(e.target.value))}
+            onChange={(e) => {
+              dispatch(clearAuthError());
+              setEmail(sanitizeIdentifier(e.target.value));
+            }}
             onBlur={() => markTouched("email")}
             invalid={emailInvalid}
             error={emailError}
@@ -112,7 +123,10 @@ export default function RegisterPage() {
             autoComplete="new-password"
             maxLength={MAX_LENGTH.password}
             value={password}
-            onChange={(e) => setPassword(sanitizePassword(e.target.value))}
+            onChange={(e) => {
+              dispatch(clearAuthError());
+              setPassword(sanitizePassword(e.target.value));
+            }}
             onFocus={() => setPasswordFocused(true)}
             onBlur={() => {
               setPasswordFocused(false);
@@ -134,15 +148,18 @@ export default function RegisterPage() {
             autoComplete="new-password"
             maxLength={MAX_LENGTH.password}
             value={confirmPassword}
-            onChange={(e) =>
-              setConfirmPassword(sanitizePassword(e.target.value))
-            }
+            onChange={(e) => {
+              dispatch(clearAuthError());
+              setConfirmPassword(sanitizePassword(e.target.value));
+            }}
             onBlur={() => markTouched("confirm")}
             invalid={confirmInvalid}
             error={confirmError}
             className={shake.confirm ? SHAKE : ""}
           />
-
+          {apiError && (
+            <p className="text-center text-sm text-error">{apiError}</p>
+          )}
           <AuthButton type="submit" isValid={isValid} isLoading={isLoading}>
             Sign Up
           </AuthButton>
