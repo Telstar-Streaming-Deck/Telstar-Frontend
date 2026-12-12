@@ -1,6 +1,8 @@
 export const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,30}$/;
 export const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-export const PASSWORD_REGEX = /^.{8,128}$/;
+export const PASSWORD_REGEX =
+  /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,128}$/;
+const PASSWORD_LENGTH_REGEX = /^\S{8,128}$/;
 export const MAX_LENGTH = {
   username: 30,
   email: 254,
@@ -39,7 +41,7 @@ export type PasswordChecks = {
 };
 export function getPasswordChecks(password: string): PasswordChecks {
   return {
-    length: isValidPassword(password),
+    length: !containsEmoji(password) && PASSWORD_LENGTH_REGEX.test(password),
     symbol: /[^A-Za-z0-9\s]/.test(password),
     capital: /[A-Z]/.test(password),
     number: /\d/.test(password),

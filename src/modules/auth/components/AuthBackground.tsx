@@ -70,7 +70,7 @@ export default function AuthBackground({ children }: AuthBackgroundProps) {
         ))}
       </div>
 
-      <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center py-24 sm:py-28 md:py-32">
+      <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center pb-10 pt-40 md:pt-[6vh]">
         {children}
       </div>
 
