@@ -1,0 +1,54 @@
+export type RegisterRequest = {
+  email: string;
+  password: string;
+};
+
+export type RegisterResponse = {
+  id: string;
+  email: string;
+  username: string | null;
+  is_verified: boolean;
+};
+
+export type LoginRequest = {
+  identifier: string;
+  password: string;
+};
+
+export type LoginResponse = {
+  access: string;
+  csrf_token: string;
+};
+
+export type OtpPurpose = "verify_email" | "password_reset";
+
+export type SendOtpRequest = {
+  identifier: string;
+  purpose: OtpPurpose;
+};
+
+export type VerifyOtpRequest = {
+  identifier: string;
+  purpose: OtpPurpose;
+  otp: string;
+};
+
+export type VerifyOtpResponse = {
+  verified: boolean;
+  reset_token?: string;
+};
+
+export type CreateUsernameRequest = {
+  username: string;
+};
+
+export type CreateUsernameResponse = {
+  username: string;
+  username_changed_at: string;
+};
+
+export type ApiResponse<T> = {
+  success: boolean;
+  message: string;
+  data: T;
+};
