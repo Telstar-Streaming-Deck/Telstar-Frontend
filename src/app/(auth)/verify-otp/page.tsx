@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setAccessToken } from "@/modules/auth/redux/authslice";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
@@ -10,8 +12,6 @@ import AuthButton from "@/modules/auth/components/AuthButton";
 import OtpInput from "@/modules/auth/components/OtpInput";
 import ResendOtp from "@/modules/auth/components/ResendOtp";
 import BackButton from "@/components/BackButton";
-
-import { useAppSelector } from "@/redux/hooks";
 import { verifyOtp, sendOtp } from "@/modules/auth/api/auth.api";
 import {
   emptyOtp,
@@ -49,6 +49,7 @@ function getFriendlyError(error: unknown, fallback: string) {
 }
 
 export default function VerifyOtpPage() {
+  const dispatch = useAppDispatch();
   const [otp, setOtp] = useState<string[]>(emptyOtp());
   const [secondsLeft, setSecondsLeft] = useState(() => {
     if (typeof window === "undefined") return 0;
@@ -88,6 +89,7 @@ export default function VerifyOtpPage() {
         setOtp(emptyOtp());
         return;
       }
+      dispatch(setAccessToken(result.access));
       router.push(POST_VERIFY_ROUTE);
     } catch (error) {
       setError(getFriendlyError(error, OTP_ERROR));

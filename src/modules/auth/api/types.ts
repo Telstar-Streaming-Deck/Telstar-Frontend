@@ -35,7 +35,7 @@ export type VerifyOtpRequest = {
 
 export type VerifyOtpResponse = {
   verified: boolean;
-  reset_token?: string;
+  access: string;
 };
 
 export type CreateUsernameRequest = {

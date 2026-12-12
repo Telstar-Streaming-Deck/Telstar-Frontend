@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
 
 import { registerUser as registerApi } from "../api/auth.api";
 import type { RegisterRequest, RegisterResponse } from "../api/types";
@@ -7,12 +8,14 @@ type AuthState = {
   registeredEmail: string | null;
   isLoading: boolean;
   error: string | null;
+  accessToken: string | null;
 };
 
 const initialState: AuthState = {
   registeredEmail: null,
   isLoading: false,
   error: null,
+  accessToken: null,
 };
 
 export const registerUser = createAsyncThunk<
@@ -40,6 +43,12 @@ const authSlice = createSlice({
       state.registeredEmail = null;
       state.error = null;
     },
+    setAccessToken: (state, action: PayloadAction<string>) => {
+      state.accessToken = action.payload;
+    },
+    clearAccessToken: (state) => {
+      state.accessToken = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -58,6 +67,11 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearAuthError, clearRegistration } = authSlice.actions;
+export const {
+  clearAuthError,
+  clearRegistration,
+  setAccessToken,
+  clearAccessToken,
+} = authSlice.actions;
 
 export default authSlice.reducer;

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { SubmitEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useAppSelector } from "@/redux/hooks";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
@@ -9,22 +11,37 @@ import AuthButton from "@/modules/auth/components/AuthButton";
 import Input from "@/components/Input";
 import BackButton from "@/components/BackButton";
 
+import {
+  checkUsernameAvailability,
+  createUsername,
+} from "@/modules/auth/api/auth.api";
+
 export default function CreateUsernamePage() {
+  const router = useRouter();
+
+  const accessToken = useAppSelector((state) => state.auth.accessToken);
+
   const [username, setUsername] = useState("");
   const [shake, setShake] = useState(false);
+  const [isCheckingUsername, setIsCheckingUsername] = useState(false);
+  const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(
+    null,
+  );
+  const [availabilityMessage, setAvailabilityMessage] = useState("");
+  const [isCreatingUsername, setIsCreatingUsername] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validateUsername = (value: string) => {
     if (!value) return "";
     if (value.length < 3) {
       return "Username must be at least 3 characters.";
     }
-    if (value.length > 20) {
-      return "Username cannot exceed 20 characters.";
+    if (value.length > 30) {
+      return "Username cannot exceed 30 characters.";
     }
     if (!/^[a-zA-Z0-9_]+$/.test(value)) {
       return "Only letters, numbers and underscores are allowed.";
     }
-
     return "";
   };
 
@@ -38,20 +55,79 @@ export default function CreateUsernamePage() {
     });
   };
 
-  const handleUsernameBlur = () => {
-    if (username && !usernameValid) {
-      triggerShake();
+  const handleUsernameBlur = async () => {
+    if (!username || !usernameValid) {
+      setUsernameAvailable(null);
+      setAvailabilityMessage("");
+      if (username) triggerShake();
+      return;
+    }
+    if (!accessToken) {
+      setAvailabilityMessage(
+        "Session expired. Please verify your email again.",
+      );
+      return;
+    }
+    try {
+      setIsCheckingUsername(true);
+      setUsernameAvailable(null);
+      setAvailabilityMessage("");
+      const result = await checkUsernameAvailability(username, accessToken);
+      setUsernameAvailable(result.available);
+      setAvailabilityMessage(
+        result.available
+          ? "Username is available."
+          : "This username is already taken.",
+      );
+    } catch {
+      setUsernameAvailable(null);
+      setAvailabilityMessage("Unable to check username. Please try again.");
+    } finally {
+      setIsCheckingUsername(false);
     }
   };
 
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!usernameValid) {
+    if (!usernameValid || isCreatingUsername || isCheckingUsername) {
       triggerShake();
       return;
     }
-    //username api
-    console.log("Username:", username);
+    if (!accessToken) {
+      setSubmitError("Session expired. Please verify your email again.");
+      return;
+    }
+    setSubmitError("");
+    try {
+      setIsCreatingUsername(true);
+      const availability = await checkUsernameAvailability(
+        username,
+        accessToken,
+      );
+      if (!availability.available) {
+        setUsernameAvailable(false);
+        setAvailabilityMessage("This username is already taken.");
+        return;
+      }
+      await createUsername({ username }, accessToken);
+      router.push("/login");
+    } catch (error) {
+      const message = error instanceof Error ? error.message.toLowerCase() : "";
+
+      if (message.includes("network") || message.includes("fetch")) {
+        setSubmitError(
+          "Unable to connect. Please check your internet and try again.",
+        );
+      } else {
+        setSubmitError(
+          error instanceof Error
+            ? error.message
+            : "Unable to create username. Please try again.",
+        );
+      }
+    } finally {
+      setIsCreatingUsername(false);
+    }
   };
 
   return (
@@ -68,22 +144,47 @@ export default function CreateUsernamePage() {
           <Input
             label="Username"
             placeholder="Create your username"
-            maxLength={25}
+            maxLength={35}
             value={username}
             onChange={(e) => {
               setUsername(e.target.value);
               setShake(false);
+              setUsernameAvailable(null);
+              setAvailabilityMessage("");
+              setSubmitError("");
             }}
             onBlur={handleUsernameBlur}
             error={usernameError}
-            invalid={Boolean(usernameError)}
-            helperText={usernameValid ? "Username looks valid." : undefined}
+            invalid={Boolean(usernameError) || usernameAvailable === false}
+            helperText={
+              isCheckingUsername
+                ? "Checking username..."
+                : availabilityMessage ||
+                  (usernameValid ? "Username looks valid." : undefined)
+            }
             className={`
-              ${usernameValid ? "!border-green-500" : ""}
+              ${usernameValid && usernameAvailable === true ? "!border-green-500" : ""}
               ${shake ? "shake" : ""}
             `}
           />
-          <AuthButton type="submit" isValid={usernameValid}>
+          {submitError && (
+            <p role="alert" className="text-center text-xs text-error">
+              {submitError}
+            </p>
+          )}
+          <AuthButton
+            type="submit"
+            isValid={
+              usernameValid && usernameAvailable === true && !isCheckingUsername
+            }
+            isLoading={isCreatingUsername}
+            disabled={
+              !usernameValid ||
+              usernameAvailable !== true ||
+              isCheckingUsername ||
+              isCreatingUsername
+            }
+          >
             Continue
           </AuthButton>
         </form>

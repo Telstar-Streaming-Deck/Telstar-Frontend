@@ -9,7 +9,18 @@ import type {
   SendOtpRequest,
   VerifyOtpRequest,
   VerifyOtpResponse,
+  CreateUsernameRequest,
+  CreateUsernameResponse,
+  UsernameAvailabilityResponse,
 } from "./types";
+
+function getCsrfToken() {
+  const cookie = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("csrf_token="));
+
+  return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+}
 
 export async function registerUser(data: RegisterRequest) {
   const response = await fetch(`${API_BASE_URL}/auth/register`, {
@@ -63,11 +74,56 @@ export async function verifyOtp(data: VerifyOtpRequest) {
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
     body: JSON.stringify(data),
   });
   const result: ApiResponse<VerifyOtpResponse> = await response.json();
   if (!response.ok) {
     throw new Error(result.message || "OTP verification failed");
+  }
+  return result.data;
+}
+
+export async function checkUsernameAvailability(
+  username: string,
+  accessToken: string,
+) {
+  const response = await fetch(
+    `${API_BASE_URL}/auth/username/available?username=${encodeURIComponent(username)}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      credentials: "include",
+    },
+  );
+  const result: ApiResponse<UsernameAvailabilityResponse> =
+    await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to check username availability");
+  }
+  return result.data;
+}
+
+export async function createUsername(
+  data: CreateUsernameRequest,
+  accessToken: string,
+) {
+  const csrfToken = getCsrfToken();
+  const response = await fetch(`${API_BASE_URL}/auth/username`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+      "X-CSRF-Token": csrfToken,
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+  const result: ApiResponse<CreateUsernameResponse> = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to create username");
   }
   return result.data;
 }
