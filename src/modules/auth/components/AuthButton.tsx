@@ -18,7 +18,7 @@ export default function AuthButton({
       className={`
         h-11 w-full rounded-xl text-base font-medium text-text-primary
         transition-all duration-150 ease-out
-        enabled:active:scale-[0.96] enabled:active:brightness-90
+        cursor-pointer enabled:active:scale-[0.96] enabled:active:brightness-90
         motion-reduce:transition-none motion-reduce:enabled:active:scale-100
         disabled:cursor-not-allowed
         ${isValid ? "bg-btn-bg-fill" : "bg-btn-bg-empty"}

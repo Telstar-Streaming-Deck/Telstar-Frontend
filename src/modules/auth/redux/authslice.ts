@@ -9,6 +9,7 @@ type AuthState = {
   isLoading: boolean;
   error: string | null;
   accessToken: string | null;
+  resetToken: string | null;
 };
 
 const initialState: AuthState = {
@@ -16,6 +17,7 @@ const initialState: AuthState = {
   isLoading: false,
   error: null,
   accessToken: null,
+  resetToken: null,
 };
 
 export const registerUser = createAsyncThunk<
@@ -49,6 +51,12 @@ const authSlice = createSlice({
     clearAccessToken: (state) => {
       state.accessToken = null;
     },
+    setResetToken: (state, action: PayloadAction<string>) => {
+      state.resetToken = action.payload;
+    },
+    clearResetToken: (state) => {
+      state.resetToken = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -72,6 +80,8 @@ export const {
   clearRegistration,
   setAccessToken,
   clearAccessToken,
+  setResetToken,
+  clearResetToken
 } = authSlice.actions;
 
 export default authSlice.reducer;

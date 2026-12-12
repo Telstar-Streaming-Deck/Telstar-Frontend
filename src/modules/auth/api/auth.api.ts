@@ -12,6 +12,7 @@ import type {
   CreateUsernameRequest,
   CreateUsernameResponse,
   UsernameAvailabilityResponse,
+  ResetPasswordRequest,
 } from "./types";
 
 function getCsrfToken() {
@@ -126,4 +127,19 @@ export async function createUsername(
     throw new Error(result.message || "Unable to create username");
   }
   return result.data;
+}
+
+export async function resetPassword(data: ResetPasswordRequest) {
+  const response = await fetch(`${API_BASE_URL}/auth/password/reset`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  const result: ApiResponse<null> = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to reset password");
+  }
+  return result;
 }

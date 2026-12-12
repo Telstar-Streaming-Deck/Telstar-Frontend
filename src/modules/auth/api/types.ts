@@ -35,7 +35,9 @@ export type VerifyOtpRequest = {
 
 export type VerifyOtpResponse = {
   verified: boolean;
-  access: string;
+  access?: string;
+  reset_token?: string;
+  csrf_token?: string;
 };
 
 export type CreateUsernameRequest = {
@@ -56,4 +58,9 @@ export type ApiResponse<T> = {
   success: boolean;
   message: string;
   data: T;
+};
+
+export type ResetPasswordRequest = {
+  reset_token: string;
+  new_password: string;
 };

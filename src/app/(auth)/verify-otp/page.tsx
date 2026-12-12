@@ -89,6 +89,10 @@ export default function VerifyOtpPage() {
         setOtp(emptyOtp());
         return;
       }
+      if (!result.access) {
+        setError("Access token was not received. Please try again.");
+        return;
+      }
       dispatch(setAccessToken(result.access));
       router.push(POST_VERIFY_ROUTE);
     } catch (error) {
