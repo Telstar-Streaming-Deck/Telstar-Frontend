@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { registerUser, clearAuthError } from "@/modules/auth/redux/authslice";
+import { startOtpTimer } from "@/modules/auth/utils/otpTimer";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
@@ -84,6 +85,7 @@ export default function RegisterPage() {
           password,
         }),
       ).unwrap();
+      startOtpTimer();
       router.push("/verify-otp");
     } catch (error) {
       console.error("Sign up failed:", error);
