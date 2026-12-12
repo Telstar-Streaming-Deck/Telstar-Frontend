@@ -54,7 +54,7 @@ export default function VerifyOtpPage() {
         Verify OTP
       </AuthHeading>
       <AuthCard className="max-w-[370px] rounded-xl border border-border px-5 py-6 sm:px-8 sm:py-7">
-        <div className="">
+        <div className="-ml-5 -mt-5 mb-2 flex justify-start">
           <BackButton href="/register" />
         </div>
         <form onSubmit={handleVerify} className="flex flex-col gap-4">
