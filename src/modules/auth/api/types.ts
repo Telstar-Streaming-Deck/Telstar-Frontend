@@ -47,6 +47,11 @@ export type CreateUsernameResponse = {
   username_changed_at: string;
 };
 
+export type UsernameAvailabilityResponse = {
+  username: string;
+  available: boolean;
+};
+
 export type ApiResponse<T> = {
   success: boolean;
   message: string;
