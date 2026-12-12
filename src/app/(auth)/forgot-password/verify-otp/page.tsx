@@ -155,12 +155,9 @@ export default function ForgotPasswordVerifyOtpPage() {
             <h2 className="text-base font-semibold text-text-primary">
               Check your email
             </h2>
-
-            <p className="text-[11px] leading-relaxed text-text-secondary">
+            <p className="text-xs leading-relaxed text-text-secondary">
               Enter the 6-digit password reset code sent to your email.
             </p>
-
-            {email && <p className="text-xs text-text-primary">{email}</p>}
           </div>
 
           <OtpInput

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/redux/hooks";
@@ -48,6 +48,55 @@ export default function CreateUsernamePage() {
   const usernameError = validateUsername(username);
   const usernameValid = username.length > 0 && !usernameError;
 
+  useEffect(() => {
+    if (!username || !usernameValid) {
+      setUsernameAvailable(null);
+      setAvailabilityMessage("");
+      setIsCheckingUsername(false);
+      return;
+    }
+    if (!accessToken) {
+      setUsernameAvailable(null);
+      setAvailabilityMessage(
+        "Session expired. Please verify your email again.",
+      );
+      return;
+    }
+    let cancelled = false;
+    setIsCheckingUsername(true);
+    setUsernameAvailable(null);
+    setAvailabilityMessage("");
+
+    const timer = setTimeout(async () => {
+      try {
+        const result = await checkUsernameAvailability(username, accessToken);
+        if (cancelled) return;
+        setUsernameAvailable(result.available);
+        setAvailabilityMessage(
+          result.available
+            ? "Username is available."
+            : "This username is already taken.",
+        );
+      } catch (error) {
+        if (cancelled) return;
+        setUsernameAvailable(null);
+        setAvailabilityMessage(
+          error instanceof Error
+            ? error.message
+            : "Unable to check username. Please try again.",
+        );
+      } finally {
+        if (!cancelled) {
+          setIsCheckingUsername(false);
+        }
+      }
+    }, 500);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [username, usernameValid, accessToken]);
+
   const triggerShake = () => {
     setShake(false);
     requestAnimationFrame(() => {
@@ -55,41 +104,14 @@ export default function CreateUsernamePage() {
     });
   };
 
-  const handleUsernameBlur = async () => {
-    if (!username || !usernameValid) {
-      setUsernameAvailable(null);
-      setAvailabilityMessage("");
-      if (username) triggerShake();
-      return;
-    }
-    if (!accessToken) {
-      setAvailabilityMessage(
-        "Session expired. Please verify your email again.",
-      );
-      return;
-    }
-    try {
-      setIsCheckingUsername(true);
-      setUsernameAvailable(null);
-      setAvailabilityMessage("");
-      const result = await checkUsernameAvailability(username, accessToken);
-      setUsernameAvailable(result.available);
-      setAvailabilityMessage(
-        result.available
-          ? "Username is available."
-          : "This username is already taken.",
-      );
-    } catch {
-      setUsernameAvailable(null);
-      setAvailabilityMessage("Unable to check username. Please try again.");
-    } finally {
-      setIsCheckingUsername(false);
-    }
-  };
-
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!usernameValid || isCreatingUsername || isCheckingUsername) {
+    if (
+      !usernameValid ||
+      usernameAvailable !== true ||
+      isCheckingUsername ||
+      isCreatingUsername
+    ) {
       triggerShake();
       return;
     }
@@ -113,7 +135,6 @@ export default function CreateUsernamePage() {
       router.push("/login");
     } catch (error) {
       const message = error instanceof Error ? error.message.toLowerCase() : "";
-
       if (message.includes("network") || message.includes("fetch")) {
         setSubmitError(
           "Unable to connect. Please check your internet and try again.",
@@ -144,26 +165,24 @@ export default function CreateUsernamePage() {
           <Input
             label="Username"
             placeholder="Create your username"
-            maxLength={35}
+            maxLength={30}
             value={username}
+            disabled={isCreatingUsername}
             onChange={(e) => {
               setUsername(e.target.value);
               setShake(false);
-              setUsernameAvailable(null);
-              setAvailabilityMessage("");
               setSubmitError("");
             }}
-            onBlur={handleUsernameBlur}
             error={usernameError}
             invalid={Boolean(usernameError) || usernameAvailable === false}
             helperText={
               isCheckingUsername
                 ? "Checking username..."
                 : availabilityMessage ||
-                  (usernameValid ? "Username looks valid." : undefined)
+                  (usernameValid ? "Checking username..." : undefined)
             }
             className={`
-              ${usernameValid && usernameAvailable === true ? "!border-green-500" : ""}
+              ${usernameAvailable === true ? "!border-green-500" : ""}
               ${shake ? "shake" : ""}
             `}
           />
