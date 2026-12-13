@@ -5,7 +5,7 @@ import type { SubmitEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
-
+import { API_BASE_URL } from "@/modules/auth/api/client";
 import { setAccessToken } from "@/modules/auth/redux/authslice";
 import { loginUser } from "@/modules/auth/api/auth.api";
 
@@ -71,6 +71,10 @@ export default function LoginPage() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleTwitchLogin = () => {
+    window.open(`${API_BASE_URL}/auth/twitch/login`, "_self");
   };
 
   return (
@@ -145,10 +149,7 @@ export default function LoginPage() {
             onClick={() => console.log("google")}
           />
           <OAuthButton provider="kick" onClick={() => console.log("kick")} />
-          <OAuthButton
-            provider="twitch"
-            onClick={() => console.log("twitch")}
-          />
+          <OAuthButton provider="twitch" onClick={handleTwitchLogin} />
         </div>
         <p className="mt-6 text-center text-[13px] text-text-secondary">
           Didn&apos;t have an account?{" "}

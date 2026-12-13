@@ -13,6 +13,8 @@ import type {
   CreateUsernameResponse,
   UsernameAvailabilityResponse,
   ResetPasswordRequest,
+  TwitchExchangeRequest,
+  TwitchExchangeResponse,
 } from "./types";
 
 function getCsrfToken() {
@@ -140,6 +142,22 @@ export async function resetPassword(data: ResetPasswordRequest) {
   const result: ApiResponse<null> = await response.json();
   if (!response.ok) {
     throw new Error(result.message || "Unable to reset password");
+  }
+  return result;
+}
+
+export async function exchangeTwitchCode(data: TwitchExchangeRequest) {
+  const response = await fetch(`${API_BASE_URL}/auth/twitch/exchange`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+  const result: ApiResponse<TwitchExchangeResponse> = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Twitch login failed");
   }
   return result;
 }
