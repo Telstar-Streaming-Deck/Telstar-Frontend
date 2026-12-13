@@ -4,7 +4,10 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
 import { setAccessToken, setCsrfToken } from "@/modules/auth/redux/authslice";
-import { exchangeTwitchCode } from "@/modules/auth/api/auth.api";
+import {
+  exchangeTwitchCode,
+  exchangeGoogleCode,
+} from "@/modules/auth/api/auth.api";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -18,12 +21,15 @@ export default function AuthCallbackPage() {
       const code = params.get("code");
       const error = params.get("error");
       window.history.replaceState(null, "", window.location.pathname);
-      if (error || provider !== "twitch" || !code) {
+      if (error || !code || !["twitch", "google"].includes(provider || "")) {
         router.replace("/login");
         return;
       }
       try {
-        const response = await exchangeTwitchCode({ code });
+        const response =
+          provider === "google"
+            ? await exchangeGoogleCode({ code })
+            : await exchangeTwitchCode({ code });
         if (!isMounted) return;
         dispatch(setAccessToken(response.data.access));
         dispatch(setCsrfToken(response.data.csrf_token));

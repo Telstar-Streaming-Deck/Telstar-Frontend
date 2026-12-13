@@ -15,6 +15,8 @@ import type {
   ResetPasswordRequest,
   TwitchExchangeRequest,
   TwitchExchangeResponse,
+  GoogleExchangeRequest,
+  GoogleExchangeResponse,
 } from "./types";
 
 function getCsrfToken() {
@@ -158,6 +160,22 @@ export async function exchangeTwitchCode(data: TwitchExchangeRequest) {
   const result: ApiResponse<TwitchExchangeResponse> = await response.json();
   if (!response.ok) {
     throw new Error(result.message || "Twitch login failed");
+  }
+  return result;
+}
+
+export async function exchangeGoogleCode(data: GoogleExchangeRequest) {
+  const response = await fetch(`${API_BASE_URL}/auth/google/exchange`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+  const result: ApiResponse<GoogleExchangeResponse> = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Google login failed");
   }
   return result;
 }

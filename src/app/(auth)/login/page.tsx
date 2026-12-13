@@ -77,6 +77,10 @@ export default function LoginPage() {
     window.open(`${API_BASE_URL}/auth/twitch/login`, "_self");
   };
 
+  const handleGoogleLogin = () => {
+    window.open(`${API_BASE_URL}/auth/google/login`, "_self");
+  };
+
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <AuthHeading>Welcome to Telstar</AuthHeading>
@@ -144,10 +148,7 @@ export default function LoginPage() {
         </form>
         <p className="my-5 text-center text-sm text-text-secondary">or</p>
         <div className="flex flex-col gap-3">
-          <OAuthButton
-            provider="google"
-            onClick={() => console.log("google")}
-          />
+          <OAuthButton provider="google" onClick={handleGoogleLogin} />
           <OAuthButton provider="kick" onClick={() => console.log("kick")} />
           <OAuthButton provider="twitch" onClick={handleTwitchLogin} />
         </div>
