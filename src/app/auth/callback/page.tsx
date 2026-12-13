@@ -28,7 +28,7 @@ export default function AuthCallbackPage() {
         dispatch(setAccessToken(response.data.access));
         dispatch(setCsrfToken(response.data.csrf_token));
         if (response.data.username_required) {
-          router.replace("/create-username");
+          router.replace("/create-username?from=oauth");
           return;
         }
         router.replace("/");
