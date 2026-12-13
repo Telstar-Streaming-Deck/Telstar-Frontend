@@ -64,3 +64,13 @@ export type ResetPasswordRequest = {
   reset_token: string;
   new_password: string;
 };
+
+export type TwitchExchangeRequest = {
+  code: string;
+};
+
+export type TwitchExchangeResponse = {
+  access: string;
+  csrf_token: string;
+  username_required: boolean;
+};
