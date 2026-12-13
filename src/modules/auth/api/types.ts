@@ -74,3 +74,13 @@ export type TwitchExchangeResponse = {
   csrf_token: string;
   username_required: boolean;
 };
+
+export type GoogleExchangeRequest = {
+  code: string;
+};
+
+export type GoogleExchangeResponse = {
+  access: string;
+  csrf_token: string;
+  username_required: boolean;
+};
