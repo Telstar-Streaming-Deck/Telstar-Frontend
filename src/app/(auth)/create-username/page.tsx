@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/redux/hooks";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
@@ -18,8 +18,6 @@ import {
 
 export default function CreateUsernamePage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const isOAuth = searchParams.get("from") === "oauth";
   const accessToken = useAppSelector((state) => state.auth.accessToken);
 
   const [username, setUsername] = useState("");
@@ -133,6 +131,8 @@ export default function CreateUsernamePage() {
         return;
       }
       await createUsername({ username }, accessToken);
+      const isOAuth =
+        new URLSearchParams(window.location.search).get("from") === "oauth";
       if (isOAuth) {
         router.replace("/");
       } else {
