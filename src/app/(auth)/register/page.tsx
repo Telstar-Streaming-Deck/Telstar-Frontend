@@ -9,6 +9,7 @@ import { registerUser, clearAuthError } from "@/modules/auth/redux/authslice";
 import { startOtpTimer } from "@/modules/auth/utils/otpTimer";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
+import { API_BASE_URL } from "@/modules/auth/api/client";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
 import AuthButton from "@/modules/auth/components/AuthButton";
 import OAuthButton from "@/modules/auth/components/OAuthButton";
@@ -92,6 +93,14 @@ export default function RegisterPage() {
     }
   };
 
+  const handleTwitchLogin = () => {
+    window.open(`${API_BASE_URL}/auth/twitch/login`, "_self");
+  };
+
+  const handleGoogleLogin = () => {
+    window.open(`${API_BASE_URL}/auth/google/login`, "_self");
+  };
+
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <AuthHeading>Create your Account</AuthHeading>
@@ -170,15 +179,9 @@ export default function RegisterPage() {
         <p className="my-5 text-center text-sm text-text-secondary">or</p>
 
         <div className="flex flex-col gap-3">
-          <OAuthButton
-            provider="google"
-            onClick={() => console.log("google")}
-          />
+          <OAuthButton provider="google" onClick={handleGoogleLogin} />
           <OAuthButton provider="kick" onClick={() => console.log("kick")} />
-          <OAuthButton
-            provider="twitch"
-            onClick={() => console.log("twitch")}
-          />
+          <OAuthButton provider="twitch" onClick={handleTwitchLogin} />
         </div>
 
         <p className="mt-6 text-center text-[13px] text-text-secondary">
