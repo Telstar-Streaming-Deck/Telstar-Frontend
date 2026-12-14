@@ -149,7 +149,7 @@ export default function RegisterPage() {
           {showRequirements && (
             <PasswordRequirements
               checks={checks}
-              className="xl:absolute xl:left-full xl:top-8 xl:w-[250px]"
+              className="  min-w-0 min-[989px]:absolute min-[989px]:left-full min-[989px]:top-8 min-[989px]:ml-2 min-[989px]:w-[190px] xl:w-[250px]"
             />
           )}
 

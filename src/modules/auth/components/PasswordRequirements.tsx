@@ -30,7 +30,7 @@ export default function PasswordRequirements({
         {requirements.map(({ key, label }) => (
           <li
             key={key}
-            className="flex items-center gap-2 whitespace-nowrap text-[13px] text-text-primary"
+            className="flex items-start gap-2 text-[13px] md:text-[11px] lg:text-[12px] text-text-primary"
           >
             <FaCircleCheck
               className={`h-4 w-4 shrink-0 transition-colors duration-200 ${
@@ -40,7 +40,9 @@ export default function PasswordRequirements({
             <span className="sr-only">
               {checks[key] ? "Met: " : "Not met: "}
             </span>
-            {label}
+            <span className="min-w-0 whitespace-normal break-words">
+              {label}
+            </span>
           </li>
         ))}
       </ul>
