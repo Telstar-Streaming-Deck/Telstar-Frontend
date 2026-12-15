@@ -38,7 +38,7 @@ export default function LoginPage() {
   const [formError, setFormError] = useState("");
   const [shake, setShake] = useState(false);
 
-  const isValid = isValidIdentifier(identifier) && isValidPassword(password);
+  const isValid = identifier.trim().length > 0 && password.length > 0;
 
   const triggerShake = () => {
     setShake(true);
