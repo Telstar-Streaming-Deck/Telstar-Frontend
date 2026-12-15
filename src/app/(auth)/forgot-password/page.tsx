@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
 import AuthHeading from "@/modules/auth/components/AuthHeading";
@@ -14,7 +13,7 @@ import BackButton from "@/components/BackButton";
 import { sendOtp } from "@/modules/auth/api/auth.api";
 import {
   MAX_LENGTH,
-  isValidIdentifier,
+  isValidEmail,
   sanitizeIdentifier,
 } from "@/modules/auth/utils/validation";
 
@@ -29,7 +28,7 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
 
-  const isValid = isValidIdentifier(email);
+  const isValid = isValidEmail(email);
 
   const triggerShake = () => {
     setShake(true);
@@ -102,16 +101,12 @@ export default function ForgotPasswordPage() {
           />
 
           {error && (
-            <p role="alert" className="-mt-2 text-center text-sm text-error">
+            <p role="alert" className="-mt-2 text-left text-sm text-error">
               {error}
             </p>
           )}
 
-          <AuthButton
-            type="submit"
-            isValid={isValid}
-            isLoading={isLoading}
-          >
+          <AuthButton type="submit" isValid={isValid} isLoading={isLoading}>
             Send OTP
           </AuthButton>
         </form>
