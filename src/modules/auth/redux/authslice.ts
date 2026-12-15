@@ -11,6 +11,8 @@ type AuthState = {
   accessToken: string | null;
   resetToken: string | null;
   csrfToken: string | null;
+  isAuthenticated: boolean;
+  isAuthInitialized: boolean;
 };
 
 const initialState: AuthState = {
@@ -20,6 +22,8 @@ const initialState: AuthState = {
   accessToken: null,
   resetToken: null,
   csrfToken: null,
+  isAuthenticated: false,
+  isAuthInitialized: false,
 };
 
 export const registerUser = createAsyncThunk<
@@ -49,9 +53,11 @@ const authSlice = createSlice({
     },
     setAccessToken: (state, action: PayloadAction<string>) => {
       state.accessToken = action.payload;
+      state.isAuthenticated = true;
     },
     clearAccessToken: (state) => {
       state.accessToken = null;
+      state.isAuthenticated = false;
     },
     setResetToken: (state, action: PayloadAction<string>) => {
       state.resetToken = action.payload;
@@ -64,6 +70,16 @@ const authSlice = createSlice({
     },
     clearCsrfToken: (state) => {
       state.csrfToken = null;
+    },
+    setAuthInitialized: (state) => {
+      state.isAuthInitialized = true;
+    },
+    clearAuth: (state) => {
+      state.accessToken = null;
+      state.csrfToken = null;
+      state.resetToken = null;
+      state.isAuthenticated = false;
+      state.error = null;
     },
   },
   extraReducers: (builder) => {

@@ -179,3 +179,15 @@ export async function exchangeGoogleCode(data: GoogleExchangeRequest) {
   }
   return result;
 }
+
+export async function refreshAuth() {
+  const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+    method: "POST",
+    credentials: "include",
+  });
+  const result: ApiResponse<LoginResponse> = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Session refresh failed");
+  }
+  return result.data;
+}
