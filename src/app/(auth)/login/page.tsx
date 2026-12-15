@@ -94,7 +94,7 @@ export default function LoginPage() {
           <Input
             label="Email / Username"
             type="text"
-            placeholder="Enter your email"
+            placeholder="Enter your email or username"
             autoComplete="username"
             maxLength={MAX_LENGTH.identifier}
             value={identifier}
