@@ -134,7 +134,7 @@ export default function CreateUsernamePage() {
       const isOAuth =
         new URLSearchParams(window.location.search).get("from") === "oauth";
       if (isOAuth) {
-        router.replace("/");
+        router.replace("/user");
       } else {
         router.replace("/login");
       }

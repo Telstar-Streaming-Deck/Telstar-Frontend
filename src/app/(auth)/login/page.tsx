@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
 import { API_BASE_URL } from "@/modules/auth/api/client";
-import { setAccessToken } from "@/modules/auth/redux/authslice";
+import { setAccessToken, setCsrfToken } from "@/modules/auth/redux/authslice";
 import { loginUser } from "@/modules/auth/api/auth.api";
 
 import AuthCard from "@/modules/auth/components/AuthCard";
@@ -15,8 +15,6 @@ import AuthButton from "@/modules/auth/components/AuthButton";
 import OAuthButton from "@/modules/auth/components/OAuthButton";
 import {
   MAX_LENGTH,
-  isValidIdentifier,
-  isValidPassword,
   sanitizeIdentifier,
   sanitizePassword,
 } from "@/modules/auth/utils/validation";
@@ -61,7 +59,9 @@ export default function LoginPage() {
         password,
       });
       dispatch(setAccessToken(result.access));
-      router.push("/");
+      dispatch(setCsrfToken(result.csrf_token));
+      console.log("CSRF token received:", !!result.csrf_token);
+      router.push("/user");
     } catch (error) {
       console.error("Login failed:", error);
       setFormError(

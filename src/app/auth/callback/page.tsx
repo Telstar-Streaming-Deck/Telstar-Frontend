@@ -37,7 +37,7 @@ export default function AuthCallbackPage() {
           router.replace("/create-username?from=oauth");
           return;
         }
-        router.replace("/");
+        router.replace("/user");
       } catch (error) {
         console.error("Twitch authentication failed:", error);
         if (isMounted) {

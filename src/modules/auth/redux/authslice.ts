@@ -1,8 +1,12 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
-import { registerUser as registerApi } from "../api/auth.api";
-import type { RegisterRequest, RegisterResponse } from "../api/types";
+import { registerUser as registerApi, refreshAuth } from "../api/auth.api";
+import type {
+  RegisterRequest,
+  RegisterResponse,
+  LoginResponse,
+} from "../api/types";
 
 type AuthState = {
   registeredEmail: string | null;
@@ -36,6 +40,20 @@ export const registerUser = createAsyncThunk<
   } catch (error) {
     return rejectWithValue(
       error instanceof Error ? error.message : "Registration failed",
+    );
+  }
+});
+
+export const initializeAuth = createAsyncThunk<
+  LoginResponse,
+  void,
+  { rejectValue: string }
+>("auth/initialize", async (_, { rejectWithValue }) => {
+  try {
+    return await refreshAuth();
+  } catch (error) {
+    return rejectWithValue(
+      error instanceof Error ? error.message : "Session restoration failed",
     );
   }
 });
@@ -95,6 +113,18 @@ const authSlice = createSlice({
       .addCase(registerUser.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload || "Registration failed";
+      })
+      .addCase(initializeAuth.fulfilled, (state, action) => {
+        state.accessToken = action.payload.access;
+        state.csrfToken = action.payload.csrf_token;
+        state.isAuthenticated = true;
+        state.isAuthInitialized = true;
+      })
+      .addCase(initializeAuth.rejected, (state) => {
+        state.accessToken = null;
+        state.csrfToken = null;
+        state.isAuthenticated = false;
+        state.isAuthInitialized = true;
       });
   },
 });
@@ -108,6 +138,8 @@ export const {
   clearResetToken,
   setCsrfToken,
   clearCsrfToken,
+  setAuthInitialized,
+  clearAuth,
 } = authSlice.actions;
 
 export default authSlice.reducer;

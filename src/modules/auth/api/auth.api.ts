@@ -181,13 +181,33 @@ export async function exchangeGoogleCode(data: GoogleExchangeRequest) {
 }
 
 export async function refreshAuth() {
+  const csrfToken = getCsrfToken();
   const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
     method: "POST",
     credentials: "include",
+    headers: {
+      "X-CSRF-Token": csrfToken,
+    },
   });
   const result: ApiResponse<LoginResponse> = await response.json();
   if (!response.ok) {
     throw new Error(result.message || "Session refresh failed");
   }
   return result.data;
+}
+
+export async function logoutUser(accessToken: string, csrfToken: string) {
+  const response = await fetch(`${API_BASE_URL}/auth/logout`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "X-CSRF-Token": csrfToken,
+    },
+  });
+  const result: ApiResponse<null> = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message || "Logout failed");
+  }
+  return result;
 }
