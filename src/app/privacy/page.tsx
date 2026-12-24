@@ -294,7 +294,7 @@ const sections: { id: string; title: string; toc?: string; body: ReactNode }[] =
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-card-bg p-3 pl-4">
           <p>Questions or requests about your data ?</p>
           <a
-            href={`mailto:${`dev.sushant171@gmail.com`}`}
+            href={`mailto:${CONTACT_EMAIL}`}
             className="rounded-lg bg-btn-bg-fill px-8 py-2 text-xs font-medium text-text-primary hover:brightness-110"
           >
             Email Us
