@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaArrowLeft } from "react-icons/fa";
+import { BsArrowLeft } from "react-icons/bs";
 
 type BackButtonProps = {
   href: string;
@@ -14,9 +14,9 @@ export default function BackButton({
     <Link
       href={href}
       aria-label={label}
-      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-input-bg"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-input-bg"
     >
-      <FaArrowLeft size={18} />
+      <BsArrowLeft size={25} />
     </Link>
   );
 }
