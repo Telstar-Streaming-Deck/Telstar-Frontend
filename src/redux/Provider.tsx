@@ -1,8 +1,10 @@
 "use client";
 
+import { Suspense } from "react";
 import { Provider } from "react-redux";
 import { store } from "./store";
 import AuthInitializer from "@/modules/auth/components/AuthInitializer";
+import RouteGuard from "@/modules/auth/components/RouteGuard";
 
 export default function ReduxProvider({
   children,
@@ -12,7 +14,9 @@ export default function ReduxProvider({
   return (
     <Provider store={store}>
       <AuthInitializer />
-      {children}
+      <Suspense fallback={<div className="hidden">{children}</div>}>
+        <RouteGuard>{children}</RouteGuard>
+      </Suspense>
     </Provider>
   );
 }
