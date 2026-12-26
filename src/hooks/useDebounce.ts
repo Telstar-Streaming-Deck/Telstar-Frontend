@@ -1,6 +1,6 @@
 import { useCallback, useRef } from "react";
 
-export function useDebounce(delay = 300) {
+export function useDebounce(delay = 500) {
   const lastClick = useRef(0);
   return useCallback(() => {
     const now = Date.now();

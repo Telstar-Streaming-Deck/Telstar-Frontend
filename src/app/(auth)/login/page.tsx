@@ -137,14 +137,19 @@ export default function LoginPage() {
               Forgot Password ?
             </Link>
           </div>
-          {formError && (
-            <p role="alert" className="-mt-2 text-center text-sm text-error">
-              {formError}
-            </p>
-          )}
-          <AuthButton type="submit" isValid={isValid} isLoading={isLoading}>
-            Login
-          </AuthButton>
+          <div className="relative mt-8">
+            {formError && (
+              <p
+                role="alert"
+                className="absolute bottom-full w-full text-center mb-4 text-sm text-error"
+              >
+                {formError}
+              </p>
+            )}
+            <AuthButton type="submit" isValid={isValid} isLoading={isLoading}>
+              Login
+            </AuthButton>
+          </div>
         </form>
         <p className="my-5 text-center text-sm text-text-secondary">or</p>
         <div className="flex flex-col gap-3">

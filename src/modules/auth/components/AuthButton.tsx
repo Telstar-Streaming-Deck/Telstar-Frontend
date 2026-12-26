@@ -1,4 +1,6 @@
+"use client";
 import type { ButtonHTMLAttributes } from "react";
+import { useDebounce } from "@/hooks/useDebounce";
 
 interface AuthButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   isValid?: boolean;
@@ -9,12 +11,22 @@ export default function AuthButton({
   children,
   isValid = true,
   isLoading = false,
+  disabled,
+  onClick,
   className = "",
   ...props
 }: AuthButtonProps) {
+  const canClick = useDebounce();
   return (
     <button
-      disabled={isLoading || props.disabled}
+      disabled={isLoading || disabled}
+      onClick={(e) => {
+        if (!canClick()) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      }}
       className={`
         h-11 w-full rounded-xl text-base font-medium text-text-primary
         transition-all duration-150 ease-out
