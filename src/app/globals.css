@@ -50,6 +50,14 @@ body {
   overscroll-behavior: none;
 }
 
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes shake {
   0%,
   100% {
